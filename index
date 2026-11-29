@@ -1,1 +1,827 @@
-sanin
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#f8f4ee" />
+  <title>سنین | اتاق پرو مجازی و سفارش مزون</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-cream: #f8f4ee;
+      --bg-card: rgba(255, 252, 247, 0.82);
+      --bg-glass: rgba(248, 244, 238, 0.72);
+      --ink-primary: #1f1916;
+      --ink-secondary: #685d55;
+      --accent-gold: #9e7447;
+      --accent-rose: #8b4f5c;
+      --border-soft: rgba(31, 25, 22, 0.1);
+      --shadow-soft: 0 18px 45px -15px rgba(31, 25, 22, 0.14);
+      --shadow-tactile: 0 10px 24px -8px rgba(158, 116, 71, 0.35);
+      --ease-boutique: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --font-display: 'Amiri', Georgia, serif;
+      --font-body: 'IBM Plex Sans Arabic', sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background-color: var(--bg-cream);
+      color: var(--ink-primary);
+      font-family: var(--font-body);
+      direction: rtl;
+      overflow-x: hidden;
+    }
+
+    .ambient-stage {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 85% 12%, rgba(158, 116, 71, 0.14), transparent 45%),
+        radial-gradient(circle at 15% 82%, rgba(139, 79, 92, 0.11), transparent 48%),
+        var(--bg-cream);
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(55px);
+      opacity: 0.55;
+      animation: floatOrb 14s var(--ease-boutique) infinite alternate;
+    }
+
+    .orb--gold {
+      width: 260px;
+      height: 260px;
+      top: -60px;
+      right: -50px;
+      background: rgba(182, 138, 86, 0.28);
+    }
+
+    .orb--rose {
+      width: 220px;
+      height: 220px;
+      bottom: 40px;
+      left: -60px;
+      background: rgba(156, 94, 109, 0.2);
+      animation-duration: 18s;
+      animation-direction: alternate-reverse;
+    }
+
+    @keyframes floatOrb {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(-18px, 24px, 0) scale(1.07); }
+      100% { transform: translate3d(12px, -14px, 0) scale(0.96); }
+    }
+
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      max-width: 480px;
+      margin: 0 auto;
+      min-height: 100dvh;
+      padding: 18px 18px 116px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .stagger-in {
+      opacity: 0;
+      transform: translateY(18px);
+      animation: staggerReveal 0.8s var(--ease-boutique) forwards;
+    }
+    .delay-1 { animation-delay: 0.08s; }
+    .delay-2 { animation-delay: 0.18s; }
+    .delay-3 { animation-delay: 0.28s; }
+
+    @keyframes staggerReveal {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      border-radius: 22px;
+      background: var(--bg-glass);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border-soft);
+      box-shadow: 0 8px 24px -12px rgba(31, 25, 22, 0.08);
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .brand__name {
+      font-family: var(--font-display);
+      font-size: 1.75rem;
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.3px;
+    }
+
+    .brand__tag {
+      font-size: 0.75rem;
+      color: var(--ink-secondary);
+    }
+
+    .burger-btn {
+      width: 46px;
+      height: 46px;
+      border-radius: 16px;
+      border: 1px solid var(--border-soft);
+      background: var(--bg-card);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.35s var(--ease-spring), border-color 0.25s ease, box-shadow 0.3s ease;
+    }
+
+    .burger-btn:hover {
+      border-color: rgba(158, 116, 71, 0.45);
+      box-shadow: 0 8px 20px -10px rgba(31, 25, 22, 0.2);
+    }
+
+    .burger-btn:active {
+      transform: scale(0.91);
+    }
+
+    .burger-lines {
+      width: 20px;
+      height: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+
+    .burger-lines span {
+      display: block;
+      height: 1.8px;
+      border-radius: 99px;
+      background: var(--ink-primary);
+      transition: transform 0.42s var(--ease-spring), width 0.35s var(--ease-boutique), opacity 0.25s ease;
+    }
+
+    .burger-lines span:nth-child(1) { width: 20px; }
+    .burger-lines span:nth-child(2) { width: 14px; }
+    .burger-lines span:nth-child(3) { width: 17px; }
+
+    .burger-btn.is-open .burger-lines span:nth-child(1) {
+      width: 20px;
+      transform: translateY(6.1px) rotate(45deg);
+    }
+    .burger-btn.is-open .burger-lines span:nth-child(2) {
+      opacity: 0;
+      width: 0;
+    }
+    .burger-btn.is-open .burger-lines span:nth-child(3) {
+      width: 20px;
+      transform: translateY(-6.1px) rotate(-45deg);
+    }
+
+    .tactile-btn {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid var(--border-soft);
+      background: var(--bg-card);
+      color: var(--ink-primary);
+      font-family: var(--font-body);
+      font-weight: 500;
+      cursor: pointer;
+      user-select: none;
+      transition:
+        transform 0.36s var(--ease-spring),
+        box-shadow 0.35s var(--ease-boutique),
+        background-color 0.3s ease,
+        border-color 0.3s ease,
+        color 0.3s ease;
+      will-change: transform;
+    }
+
+    .tactile-btn:hover {
+      border-color: rgba(158, 116, 71, 0.5);
+      box-shadow: 0 12px 26px -12px rgba(31, 25, 22, 0.18);
+    }
+
+    .tactile-btn:active {
+      transform: scale(0.94);
+    }
+
+    .tactile-btn.is-active {
+      background: linear-gradient(135deg, #27201c, #3d2e23);
+      color: #fdfaf5;
+      border-color: transparent;
+      box-shadow: var(--shadow-tactile);
+    }
+
+    .tactile-btn::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: -120%;
+      width: 75%;
+      height: 100%;
+      background: linear-gradient(
+        105deg,
+        transparent,
+        rgba(255, 255, 255, 0.42),
+        transparent
+      );
+      transition: right 0.65s var(--ease-boutique);
+      pointer-events: none;
+    }
+
+    .tactile-btn:hover::before,
+    .tactile-btn:active::before {
+      right: 140%;
+    }
+
+    .ripple-wave {
+      position: absolute;
+      border-radius: 50%;
+      transform: scale(0);
+      background: rgba(158, 116, 71, 0.28);
+      animation: rippleAnim 0.68s var(--ease-boutique) forwards;
+      pointer-events: none;
+    }
+
+    .tactile-btn.is-active .ripple-wave {
+      background: rgba(255, 248, 238, 0.32);
+    }
+
+    @keyframes rippleAnim {
+      to {
+        transform: scale(3.2);
+        opacity: 0;
+      }
+    }
+
+    .right-actions-panel {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .panel-label {
+      font-size: 0.78rem;
+      color: var(--ink-secondary);
+      padding-right: 4px;
+    }
+
+    .three-buttons-row {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      direction: rtl;
+    }
+
+    .action-pill {
+      padding: 13px 10px;
+      border-radius: 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 0.82rem;
+      text-align: center;
+    }
+
+    .action-pill svg {
+      width: 20px;
+      height: 20px;
+      stroke-width: 1.7;
+      transition: transform 0.35s var(--ease-spring);
+    }
+
+    .action-pill:active svg {
+      transform: scale(1.18) rotate(-4deg);
+    }
+
+    .fitting-card {
+      border-radius: 28px;
+      padding: 20px;
+      background: var(--bg-card);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .fitting-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .dress-title {
+      font-family: var(--font-display);
+      font-size: 1.45rem;
+      margin: 0;
+    }
+
+    .dress-badge {
+      font-size: 0.74rem;
+      padding: 5px 11px;
+      border-radius: 99px;
+      background: rgba(158, 116, 71, 0.12);
+      color: var(--accent-gold);
+      font-weight: 600;
+    }
+
+    .mannequin-stage {
+      height: 270px;
+      border-radius: 22px;
+      background:
+        radial-gradient(circle at 50% 25%, rgba(255, 255, 255, 0.9), rgba(238, 229, 216, 0.65));
+      border: 1px solid rgba(31, 25, 22, 0.06);
+      display: grid;
+      place-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .mannequin-figure {
+      width: 112px;
+      height: 220px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.55s var(--ease-spring);
+      animation: gentleBreathe 4.5s var(--ease-boutique) infinite;
+    }
+
+    @keyframes gentleBreathe {
+      0%, 100% { transform: translateY(0) scaleX(var(--body-scale, 1)); }
+      50% { transform: translateY(-5px) scaleX(var(--body-scale, 1)); }
+    }
+
+    .gown-shape {
+      width: 74px;
+      height: 155px;
+      border-radius: 26px 26px 52px 52px;
+      background: linear-gradient(165deg, var(--gown-c1, #8b4f5c), var(--gown-c2, #4d2630));
+      box-shadow: 0 18px 32px -12px rgba(77, 38, 48, 0.45);
+      position: relative;
+      transition: background 0.5s var(--ease-boutique), width 0.45s var(--ease-spring);
+    }
+
+    .gown-shape::after {
+      content: "";
+      position: absolute;
+      inset: 6px;
+      border-radius: 22px 22px 46px 46px;
+      border: 1px dashed rgba(255, 248, 240, 0.35);
+      pointer-events: none;
+    }
+
+    .controls-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .control-box {
+      background: rgba(248, 244, 238, 0.78);
+      border: 1px solid var(--border-soft);
+      border-radius: 18px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .control-box label {
+      font-size: 0.78rem;
+      color: var(--ink-secondary);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent-gold);
+      cursor: pointer;
+    }
+
+    .color-swatches {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .swatch-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 2px solid #fff;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+      cursor: pointer;
+      transition: transform 0.35s var(--ease-spring);
+    }
+
+    .swatch-btn.selected {
+      transform: scale(1.18);
+      outline: 2px solid var(--ink-primary);
+      outline-offset: 2px;
+    }
+
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(24, 19, 16, 0.38);
+      backdrop-filter: blur(6px);
+      z-index: 20;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s var(--ease-boutique);
+    }
+
+    .drawer-backdrop.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .drawer-panel {
+      position: fixed;
+      top: 14px;
+      right: 14px;
+      bottom: 14px;
+      width: min(320px, calc(100vw - 28px));
+      background: #fbf8f3;
+      border-radius: 26px;
+      border: 1px solid var(--border-soft);
+      box-shadow: 0 25px 60px -15px rgba(20, 15, 12, 0.32);
+      z-index: 25;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transform: translateX(calc(100% + 28px));
+      transition: transform 0.5s var(--ease-boutique);
+    }
+
+    .drawer-panel.is-open {
+      transform: translateX(0);
+    }
+
+    .drawer-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .drawer-link {
+      padding: 13px 16px;
+      border-radius: 16px;
+      text-align: right;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      opacity: 0;
+      transform: translateX(16px);
+      transition:
+        opacity 0.45s var(--ease-boutique),
+        transform 0.45s var(--ease-boutique),
+        background-color 0.25s ease;
+    }
+
+    .drawer-panel.is-open .drawer-link {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    .drawer-panel.is-open .drawer-link:nth-child(1) { transition-delay: 0.08s; }
+    .drawer-panel.is-open .drawer-link:nth-child(2) { transition-delay: 0.14s; }
+    .drawer-panel.is-open .drawer-link:nth-child(3) { transition-delay: 0.20s; }
+    .drawer-panel.is-open .drawer-link:nth-child(4) { transition-delay: 0.26s; }
+
+    .dock-bar {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(444px, calc(100% - 28px));
+      padding: 8px;
+      border-radius: 24px;
+      background: rgba(252, 249, 244, 0.86);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border-soft);
+      box-shadow: 0 16px 38px -12px rgba(31, 25, 22, 0.2);
+      z-index: 15;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .dock-right-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dock-btn {
+      padding: 10px 12px;
+      border-radius: 17px;
+      font-size: 0.78rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .toast-note {
+      position: fixed;
+      top: 84px;
+      left: 50%;
+      transform: translate(-50%, -10px);
+      background: #1f1916;
+      color: #fbf8f3;
+      padding: 9px 16px;
+      border-radius: 99px;
+      font-size: 0.8rem;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 40;
+      transition: opacity 0.3s ease, transform 0.35s var(--ease-spring);
+      white-space: nowrap;
+    }
+
+    .toast-note.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-stage" aria-hidden="true">
+    <div class="orb orb--gold"></div>
+    <div class="orb orb--rose"></div>
+  </div>
+
+  <div class="toast-note" id="toastNote">وضعیت به‌روزرسانی شد</div>
+
+  <div class="app-shell">
+    <header class="topbar stagger-in">
+      <div class="brand">
+        <span class="brand__name">سنین</span>
+        <span class="brand__tag">اتاق پرو مجازی لباس شب و مجلسی</span>
+      </div>
+
+      <button class="burger-btn" id="burgerBtn" aria-label="باز کردن منو" aria-expanded="false">
+        <span class="burger-lines" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+        </span>
+      </button>
+    </header>
+
+    <section class="right-actions-panel stagger-in delay-1" aria-label="میانبرهای سریع سمت راست">
+      <span class="panel-label">دسترسی سریع مزون (چیدمان راست‌به‌چپ)</span>
+      <div class="three-buttons-row" id="threeRightButtons">
+        <button class="tactile-btn action-pill is-active" data-mode="tryon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <path d="M12 3a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z" />
+            <path d="M6.5 21v-5.5a5.5 5.5 0 0 1 11 0V21" />
+          </svg>
+          <span>پرو روی مانکن</span>
+        </button>
+
+        <button class="tactile-btn action-pill" data-mode="measure">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <path d="M3 7h18v10H3z" />
+            <path d="M7 7v4M12 7v6M17 7v4" />
+          </svg>
+          <span>تنظیم سایز</span>
+        </button>
+
+        <button class="tactile-btn action-pill" data-mode="whatsapp">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+          </svg>
+          <span>سفارش واتساپ</span>
+        </button>
+      </div>
+    </section>
+
+    <main class="fitting-card stagger-in delay-2">
+      <div class="fitting-top">
+        <h1 class="dress-title" id="activeModelName">مدل شب‌آرا — ساتن ابریشم</h1>
+        <span class="dress-badge" id="activeModeBadge">حالت پرو زنده</span>
+      </div>
+
+      <div class="mannequin-stage">
+        <div class="mannequin-figure" id="mannequinFigure">
+          <div style="width:28px;height:28px;border-radius:50%;background:#d8b89c;margin-bottom:6px;"></div>
+          <div class="gown-shape" id="gownShape"></div>
+        </div>
+      </div>
+
+      <div class="controls-grid">
+        <div class="control-box">
+          <label for="bodyCurveRange">
+            <span>تناسب اندام</span>
+            <strong id="curveValueText">متعادل</strong>
+          </label>
+          <input id="bodyCurveRange" type="range" min="0.88" max="1.14" step="0.02" value="1" />
+        </div>
+
+        <div class="control-box">
+          <label><span>رنگ پارچه</span></label>
+          <div class="color-swatches" id="swatchGroup">
+            <button class="swatch-btn selected" type="button" aria-label="زرشکی مخملی"
+              data-c1="#8b4f5c" data-c2="#4d2630" data-name="مدل شب‌آرا — زرشکی مخملی"
+              style="background: linear-gradient(135deg, #8b4f5c, #4d2630);"></button>
+            <button class="swatch-btn" type="button" aria-label="برنزی طلایی"
+              data-c1="#b4834b" data-c2="#6c4921" data-name="مدل مهتاب — برنزی طلایی"
+              style="background: linear-gradient(135deg, #b4834b, #6c4921);"></button>
+            <button class="swatch-btn" type="button" aria-label="مشکی کلاسیک"
+              data-c1="#38322f" data-c2="#161311" data-name="مدل نوآر — مشکی کلاسیک"
+              style="background: linear-gradient(135deg, #38322f, #161311);"></button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <nav class="dock-bar stagger-in delay-3" aria-label="نوار ابزار پایینی">
+    <div class="dock-right-group">
+      <button class="tactile-btn dock-btn is-active" data-dock="fit">پرو</button>
+      <button class="tactile-btn dock-btn" data-dock="size">سایز</button>
+      <button class="tactile-btn dock-btn" data-dock="order">واتساپ</button>
+    </div>
+    <button class="tactile-btn dock-btn" id="resetPreviewBtn" type="button">بازنشانی</button>
+  </nav>
+
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="drawer-panel" id="drawerPanel" aria-label="منوی اصلی سنین">
+    <div>
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <span style="font-family:var(--font-display);font-size:1.5rem;font-weight:700;">سنین</span>
+        <span style="font-size:0.75rem;color:var(--ink-secondary);">کالکشن اختصاصی</span>
+      </div>
+
+      <div class="drawer-nav">
+        <button class="tactile-btn drawer-link" data-toast="کالکشن لباس شب باز شد">
+          <span>کالکشن لباس شب</span>
+          <span>←</span>
+        </button>
+        <button class="tactile-btn drawer-link" data-toast="راهنمای دقیق اندازه‌گیری">
+          <span>راهنمای اندازه‌گیری</span>
+          <span>←</span>
+        </button>
+        <button class="tactile-btn drawer-link" data-toast="مشاوره دوخت سفارشی">
+          <span>دوخت سفارشی مزون</span>
+          <span>←</span>
+        </button>
+        <button class="tactile-btn drawer-link" data-toast="ارتباط مستقیم با پشتیبانی سنین">
+          <span>ارتباط با مزون</span>
+          <span>←</span>
+        </button>
+      </div>
+    </div>
+
+    <div style="font-size:0.76rem;color:var(--ink-secondary);line-height:1.7;">
+      طراحی اختصاصی اتاق پرو مجازی «سنین» با تمرکز بر تجربه لمسی و نمایش دقیق فرم لباس.
+    </div>
+  </aside>
+
+  <script>
+    function attachRippleEffect(el) {
+      el.addEventListener("pointerdown", function (e) {
+        const rect = el.getBoundingClientRect();
+        const size = Math.max(rect.width, rect.height);
+        const wave = document.createElement("span");
+        wave.className = "ripple-wave";
+        wave.style.width = wave.style.height = `${size}px`;
+        wave.style.left = `${e.clientX - rect.left - size / 2}px`;
+        wave.style.top = `${e.clientY - rect.top - size / 2}px`;
+
+        el.appendChild(wave);
+        wave.addEventListener("animationend", () => wave.remove(), { once: true });
+      });
+    }
+
+    document.querySelectorAll(".tactile-btn").forEach(attachRippleEffect);
+
+    const toastNote = document.getElementById("toastNote");
+    let toastTimer;
+    function showToast(msg) {
+      toastNote.textContent = msg;
+      toastNote.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastNote.classList.remove("show"), 2000);
+    }
+
+    const burgerBtn = document.getElementById("burgerBtn");
+    const drawerPanel = document.getElementById("drawerPanel");
+    const drawerBackdrop = document.getElementById("drawerBackdrop");
+
+    function toggleDrawer(forceState) {
+      const next = typeof forceState === "boolean" ? forceState : !drawerPanel.classList.contains("is-open");
+      burgerBtn.classList.toggle("is-open", next);
+      burgerBtn.setAttribute("aria-expanded", String(next));
+      drawerPanel.classList.toggle("is-open", next);
+      drawerBackdrop.classList.toggle("is-open", next);
+    }
+
+    burgerBtn.addEventListener("click", () => toggleDrawer());
+    drawerBackdrop.addEventListener("click", () => toggleDrawer(false));
+
+    document.querySelectorAll(".drawer-link").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        showToast(btn.dataset.toast);
+        setTimeout(() => toggleDrawer(false), 220);
+      });
+    });
+
+    const topThreeButtons = document.querySelectorAll("#threeRightButtons .action-pill");
+    const dockRightButtons = document.querySelectorAll(".dock-right-group .dock-btn");
+    const activeModeBadge = document.getElementById("activeModeBadge");
+
+    const modeLabels = {
+      tryon: "حالت پرو زنده",
+      measure: "تنظیم اندازه‌های بدن",
+      whatsapp: "آماده ارسال سفارش واتساپ"
+    };
+
+    function setActiveMode(index) {
+      topThreeButtons.forEach((b, i) => b.classList.toggle("is-active", i === index));
+      dockRightButtons.forEach((b, i) => b.classList.toggle("is-active", i === index));
+      const key = topThreeButtons[index]?.dataset.mode || "tryon";
+      activeModeBadge.textContent = modeLabels[key];
+      showToast(modeLabels[key]);
+    }
+
+    topThreeButtons.forEach((btn, idx) => btn.addEventListener("click", () => setActiveMode(idx)));
+    dockRightButtons.forEach((btn, idx) => btn.addEventListener("click", () => setActiveMode(idx)));
+
+    const curveRange = document.getElementById("bodyCurveRange");
+    const curveValueText = document.getElementById("curveValueText");
+    const mannequinFigure = document.getElementById("mannequinFigure");
+
+    curveRange.addEventListener("input", () => {
+      const val = parseFloat(curveRange.value);
+      mannequinFigure.style.setProperty("--body-scale", val.toString());
+      if (val < 0.96) curveValueText.textContent = "ظریف";
+      else if (val > 1.04) curveValueText.textContent = "پرتر";
+      else curveValueText.textContent = "متعادل";
+    });
+
+    const gownShape = document.getElementById("gownShape");
+    const activeModelName = document.getElementById("activeModelName");
+    document.querySelectorAll(".swatch-btn").forEach((swatch) => {
+      swatch.addEventListener("click", () => {
+        document.querySelectorAll(".swatch-btn").forEach((s) => s.classList.remove("selected"));
+        swatch.classList.add("selected");
+        gownShape.style.setProperty("--gown-c1", swatch.dataset.c1);
+        gownShape.style.setProperty("--gown-c2", swatch.dataset.c2);
+        activeModelName.textContent = swatch.dataset.name;
+      });
+    });
+
+    document.getElementById("resetPreviewBtn").addEventListener("click", () => {
+      curveRange.value = 1;
+      mannequinFigure.style.setProperty("--body-scale", "1");
+      curveValueText.textContent = "متعادل";
+      setActiveMode(0);
+      showToast("نمایش مانکن به حالت اولیه برگشت");
+    });
+  </script>
+</body>
+</html>
